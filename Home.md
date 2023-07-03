@@ -1,23 +1,21 @@
-Welcome to the testrepo wiki!
+Welcome to the python_excel_solver wiki!
 
-The idea behind developing forecast engine is to generalise all kinds of forecasting process that takes place within the DS team by using a fixed input.
-
-
-![](https://github.com/MaricoDataScience/forecast_engine/blob/development/docs/forecast_engine-FE.drawio.png)
+The idea behind developing this alternative is to tackle the limitations posed by the Solver Tool in excel (200 variables limit; local minima solution) and provide a high functioning tool whose interface can be accessed through Excel itself.
 
 
 **MOTIVATION**
 
-* To avoid redundant processes.
+* Overcoming Solver Tool limitations.
 
-* To save time and make the process faster.
+* Seamless integration with excel.
 
-* Spend more time on data preparation & understanding rather than just running the models.
+* High functioning tool; sophisticated algorithms.
 
-* To ease experimentation process.
-
-
-Before going through the documentation, make sure to give a read to [README.md](https://github.com/MaricoDataScience/forecast_engine#readme).
+* Improved and customised user interface.
 
 
-Lets deep dive into the pipeline!
+Before going through the documentation, make sure to give a read to [CHANGE_THIS_LINK]![Overall Pipeline Flow](https://github.com/MaricoDataScience/forecast_engine/blob/main/docs/forecast_engine_overall_pipeline.png)
+
+All the processes in above picture has been described in depth in further steps.
+
+Lets deep dive into the process!
