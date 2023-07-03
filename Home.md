@@ -19,10 +19,5 @@ The idea behind developing forecast engine is to generalise all kinds of forecas
 
 Before going through the documentation, make sure to give a read to [README.md](https://github.com/MaricoDataScience/forecast_engine#readme).
 
-**Pipeline Structure**
-
-![Overall Pipeline Flow](https://github.com/MaricoDataScience/forecast_engine/blob/main/docs/forecast_engine_overall_pipeline.png)
-
-All the processes in above picture has been described in depth in further steps.
 
 Lets deep dive into the pipeline!
