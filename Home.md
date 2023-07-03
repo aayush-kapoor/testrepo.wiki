@@ -14,8 +14,8 @@ The idea behind developing this alternative is to tackle the limitations posed b
 * Improved and customised user interface.
 
 
-Before going through the documentation, make sure to give a read to [CHANGE_THIS_LINK]![Overall Pipeline Flow](https://github.com/MaricoDataScience/forecast_engine/blob/main/docs/forecast_engine_overall_pipeline.png)
+Before going through the documentation, make sure to give a read to [CHANGE_THIS_LINK](https://github.com/MaricoDataScience/forecast_engine#readme).
 
-All the processes in above picture has been described in depth in further steps.
 
 Lets deep dive into the process!
+
