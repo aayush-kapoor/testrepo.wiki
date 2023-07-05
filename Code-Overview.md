@@ -1,4 +1,3 @@
-# Code Overview
 
 We'll be deep diving into the functions defined in the code as well as the variables that are defined in each function. 
 
