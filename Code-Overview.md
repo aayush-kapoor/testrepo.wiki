@@ -4,7 +4,103 @@ We'll be deep diving into the functions defined in the code as well as the varia
 
 Each function will have it's own table of variables defined in it along with it's data type and usecase. This will help the users understand all the different modules of the code.
 
-## 1. def _convert_range_to_cells(range_str)_
+
+
+## 1. def _main()_ 
+
+* Main function with all variables defined as well as different function calls
+
+
+### <ins>Variables</ins>
+
+<html xmlns:v="urn:schemas-microsoft-com:vml"
+xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:x="urn:schemas-microsoft-com:office:excel"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+
+<meta name=ProgId content=Excel.Sheet>
+<meta name=Generator content="Microsoft Excel 15">
+<link id=Main-File rel=Main-File
+href="file:////Users/aishwaryaverma/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip.htm">
+<link rel=File-List
+href="file:////Users/aishwaryaverma/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_filelist.xml">
+<!--table
+	{mso-displayed-decimal-separator:"\.";
+	mso-displayed-thousand-separator:"\,";}
+@page
+	{margin:.75in .7in .75in .7in;
+	mso-header-margin:.3in;
+	mso-footer-margin:.3in;}
+tr
+	{mso-height-source:auto;}
+col
+	{mso-width-source:auto;}
+br
+	{mso-data-placement:same-cell;}
+td
+	{padding-top:1px;
+	padding-right:1px;
+	padding-left:1px;
+	mso-ignore:padding;
+	color:black;
+	font-size:12.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:Calibri, sans-serif;
+	mso-font-charset:0;
+	mso-number-format:General;
+	text-align:general;
+	vertical-align:bottom;
+	border:none;
+	mso-background-source:auto;
+	mso-pattern:auto;
+	mso-protection:locked visible;
+	white-space:nowrap;
+	mso-rotate:0;}
+.xl65
+	{color:black;
+	font-size:11.0pt;
+	text-align:left;
+	border:.5pt solid black;
+	white-space:normal;}
+.xl66
+	{color:black;
+	font-size:11.0pt;
+	font-weight:700;
+	text-align:left;
+	border:.5pt solid black;
+	white-space:normal;}
+-->
+</head>
+<body link="#0563C1" vlink="#954F72">
+
+
+Variable | Type | Remarks | Definition
+-- | -- | -- | --
+`wb` | xlwings instance | |  to store the instance of the Excel book using xlwings
+`obj_cell_range` | string | | stores just the cell name in string format of the objective cell
+`sheet` | string | | stores the sheet name in the workbook `wb` in which the constraints and variables are to be selected
+`obj_cell` | xlwings range instance | | stores the cell reference of the objective cell in xlwings format
+`obj_calc` | string | | reads whether the `obj_cell` is to be minimized or maximized
+`obj_algo` | string | | stores the algorithm to be used while solving the problem
+`model2` | gurobi model | | model defined in gurobi which will store our constraints, variables and objective cell and optimize it accordingly
+`variables` | list | | list of Gurobi variables that act as our base of solving the problem
+`variable_cells_range` | list | | contain the cell range for our changing variables in the problem
+`variable_cells` | list | | contain all the individual cells in the cell range for our changing variables in the problem
+`constraint_lhs_ranges` | list | | reads just the LHS of the constraints which the user inputs 
+`constraint_rhs_ranges` | list | | reads just the RHS of the constraints which the user inputs 
+`constraint_sign` | list | | reads the equality sign used for each constraint set by the user
+`constraint_lhs` | list | | stores the individual cells in string format involved in our constraints or replaces it with a value from `variables`
+`constraint_rhs` | list | | reads the values from the Excel book for each `i` in `constraint_rhs_ranges`; can be integer or float values
+
+</body>
+</html>
+
+
+## 2. def _convert_range_to_cells(range_str)_
 
 * Function to convert a range of cells `range_str` to a list of the individual cells contained in the range.
 
@@ -97,7 +193,7 @@ Variable | Type | Remarks | Definition
 </html>
 
 
-## 2. def _increment_column(col)_
+## 3. def _increment_column(col)_
 
 * Function to increment the current column to its appropriate following column in the order that Excel uses. 
 
@@ -189,7 +285,7 @@ Variable | Type | Remarks | Definition
 
 
 
-## 3. def _is_cell(input_str)_
+## 4. def _is_cell(input_str)_
 
 * Function to check if the input string is of the form of a single cell in Excel. 
 
@@ -278,7 +374,7 @@ Variable | Type | Remarks | Definition
 
 
 
-## 4. def _is_range(input_str)_
+## 5. def _is_range(input_str)_
 
 * Function to check if the input string is of the form of a range in Excel. 
 
@@ -366,7 +462,7 @@ Variable | Type | Remarks | Definition
 </html>
 
 
-## 5. def _excel_backtrack(cell2)_
+## 6. def _excel_backtrack(cell2)_
 
 * Function to trace and backtrack the `cell2` back to the various individual formulas it contains and replaces its current formula with a more convulated one
 
@@ -470,7 +566,7 @@ Variable | Type | Remarks | Definition
 
 
 
-## 6. def _find_parens(s)_
+## 7. def _find_parens(s)_
 
 * Function to tell us the opening and closing position of all the brackets in the string `s`, else throws an error; returns a dictionary.
 
@@ -556,7 +652,7 @@ Variable | Type | Remarks | Definition
 </html>
 
 
-## 7. def _bracket_adder(brackets, formulas)_ 
+## 8. def _bracket_adder(brackets, formulas)_ 
 
 * Function to add brackets "[]" to our string so that the 'eval' function can properly be called in python
 
@@ -642,7 +738,7 @@ Variable | Type | Remarks | Definition
 
 
 
-## 8. def _find_indices(list_to_check, item_to_find)_ 
+## 9. def _find_indices(list_to_check, item_to_find)_ 
 
 * Function to find the indices of the `item_to_find` from `list_to_check`; returns a list with all the occurences
 
@@ -725,7 +821,7 @@ Variable | Type | Remarks | Definition
 </body>
 </html>
 
-## 9. def _subtract_cell_row(cell_address)_ 
+## 10. def _subtract_cell_row(cell_address)_ 
 
 * Function to point to the cell in the row just above the `cell_address`
 
@@ -814,13 +910,13 @@ Variable | Type | Remarks | Definition
 
 
 
-## 10. def _shift_column(cell_address)_ 
+## 11. def _shift_column(cell_address)_ 
 
 * Function to point to the cell in the column just after the `cell_address`
 
 
 #### Sample Input 1: "B4"
-#### Sample Output 1: "B3"
+#### Sample Output 1: "C4"
 
 
 ### <ins>Variables</ins>
@@ -904,7 +1000,7 @@ Variable | Type | Remarks | Definition
 
 
 
-## 11. def _constraint_func(formula, variable_cells, variables)_ 
+## 12. def _constraint_func(formula, variable_cells, variables)_ 
 
 * Function to set our constraints in Gurobi compliant format
 
@@ -978,7 +1074,294 @@ td
 
 Variable | Type | Remarks | Definition
 -- | -- | -- | --
-`cell_address` | string | | input string
+`formula` | string | | reads the formula that `constraint_lhs[i]` will have in Excel
+`variable_cells` | list | | contain the cell range for our changing variables in the problem
+`variables` | list | | list of Gurobi variables that act as our base of solving the problem
+`function_pattern` | string | | a regex string which will help identify any Excel functions in `formula`
+`range_pattern` | string | | a regex string which will help identify all the Excel ranges in `formula`
+`function_name` | string | | reads just the function name in `formula`
+`args` | list | | stores ALL the arguments i.e. the cell ranges of `formula` in `constraint_lhs[i]`
+`func_args` | list | | stores only the arguments i.e the cell ranges of the function which correspond to `function_name`
+`df_table` | pandas dataframe | | defined in case `formula` is a "SUMIF" function; reads the data from excel as a whole to solve the "SUMIF" part
+`indexes` | list | | acts as indices for `df_table` dataframe
+`changed_index` | list | | acts as new indices for `df_table` dataframe
+`cols` | list | | act as column names for `df_table` dataframe
+`sum_range` | string | | the excel range defined for which the sum is to be calculated
+`x` | pandas dataframe | | the final dataframe which stores the sum for all indices after satisfying the condition
+`str1` | string | | to replace the range in `formula` with individual cells
+`brackets` | dictioanry | | stores the dictionary which has the starting and ending position of each bracket encountered in `formula` 
 
 </body>
 </html>
+
+
+
+## 13. def _obj_func(obj_cell, variable_cells, variables)_ 
+
+* Function to evaluate `obj_cell` i.e. the objective cell in Gurobi compliant format so that an optimum solution can be reached.
+
+
+### <ins>Variables</ins>
+
+<html xmlns:v="urn:schemas-microsoft-com:vml"
+xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:x="urn:schemas-microsoft-com:office:excel"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+
+<meta name=ProgId content=Excel.Sheet>
+<meta name=Generator content="Microsoft Excel 15">
+<link id=Main-File rel=Main-File
+href="file:////Users/aishwaryaverma/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip.htm">
+<link rel=File-List
+href="file:////Users/aishwaryaverma/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_filelist.xml">
+<!--table
+	{mso-displayed-decimal-separator:"\.";
+	mso-displayed-thousand-separator:"\,";}
+@page
+	{margin:.75in .7in .75in .7in;
+	mso-header-margin:.3in;
+	mso-footer-margin:.3in;}
+tr
+	{mso-height-source:auto;}
+col
+	{mso-width-source:auto;}
+br
+	{mso-data-placement:same-cell;}
+td
+	{padding-top:1px;
+	padding-right:1px;
+	padding-left:1px;
+	mso-ignore:padding;
+	color:black;
+	font-size:12.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:Calibri, sans-serif;
+	mso-font-charset:0;
+	mso-number-format:General;
+	text-align:general;
+	vertical-align:bottom;
+	border:none;
+	mso-background-source:auto;
+	mso-pattern:auto;
+	mso-protection:locked visible;
+	white-space:nowrap;
+	mso-rotate:0;}
+.xl65
+	{color:black;
+	font-size:11.0pt;
+	text-align:left;
+	border:.5pt solid black;
+	white-space:normal;}
+.xl66
+	{color:black;
+	font-size:11.0pt;
+	font-weight:700;
+	text-align:left;
+	border:.5pt solid black;
+	white-space:normal;}
+-->
+</head>
+<body link="#0563C1" vlink="#954F72">
+
+
+Variable | Type | Remarks | Definition
+-- | -- | -- | --
+`obj_cell` | string / xlwings range | |  either stores the formula in string format or the xlwings range instance of the cell which is to be evaluated
+`obj_formula` | string | | reads the formula that `obj_cell` will have in Excel
+`variable_cells` | list | | contain the cell range for our changing variables in the problem
+`variables` | list | | list of Gurobi variables that act as our base of solving the problem
+`function_pattern` | string | | a regex string which will help identify any Excel functions in `obj_formula`
+`range_pattern` | string | | a regex string which will help identify all the Excel ranges in `obj_formula`
+`function_name` | string | | reads just the function name in `obj_formula`
+`args` | list | | stores ALL the arguments i.e. the cell ranges of `obj_formula` in `obj_cell`
+`func_args` | list | | stores only the arguments i.e the cell ranges of the function which correspond to `function_name`
+`temp` | list | | stores ALL the arguments i.e. the cell ranges of `obj_formula` in `obj_cell` after being converted to individual cells; can also have Gurobi variables in it
+`final_sum` | int / gurobi linear expression | | stores the final sum of all the arguments in `obj_formula` if the `function_name` is "SUMPRODUCT"
+`prod` | int / gurobi linear expression | | to calculate the 'PRODUCT' part in SUMPRODUCT
+`str1` | string | | to replace the range in `formula` with individual cells
+`brackets` | dictioanry | | stores the dictionary which has the starting and ending position of each bracket encountered in `formula` 
+</body>
+</html>
+
+
+
+## 14. def _convert_to_valid_parenthesis(string)_ 
+
+* Function to return a new, corrected string if there are incorrect brackets placed in the input string
+
+
+### <ins>Variables</ins>
+
+<html xmlns:v="urn:schemas-microsoft-com:vml"
+xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:x="urn:schemas-microsoft-com:office:excel"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+
+<meta name=ProgId content=Excel.Sheet>
+<meta name=Generator content="Microsoft Excel 15">
+<link id=Main-File rel=Main-File
+href="file:////Users/aishwaryaverma/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip.htm">
+<link rel=File-List
+href="file:////Users/aishwaryaverma/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_filelist.xml">
+<!--table
+	{mso-displayed-decimal-separator:"\.";
+	mso-displayed-thousand-separator:"\,";}
+@page
+	{margin:.75in .7in .75in .7in;
+	mso-header-margin:.3in;
+	mso-footer-margin:.3in;}
+tr
+	{mso-height-source:auto;}
+col
+	{mso-width-source:auto;}
+br
+	{mso-data-placement:same-cell;}
+td
+	{padding-top:1px;
+	padding-right:1px;
+	padding-left:1px;
+	mso-ignore:padding;
+	color:black;
+	font-size:12.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:Calibri, sans-serif;
+	mso-font-charset:0;
+	mso-number-format:General;
+	text-align:general;
+	vertical-align:bottom;
+	border:none;
+	mso-background-source:auto;
+	mso-pattern:auto;
+	mso-protection:locked visible;
+	white-space:nowrap;
+	mso-rotate:0;}
+.xl65
+	{color:black;
+	font-size:11.0pt;
+	text-align:left;
+	border:.5pt solid black;
+	white-space:normal;}
+.xl66
+	{color:black;
+	font-size:11.0pt;
+	font-weight:700;
+	text-align:left;
+	border:.5pt solid black;
+	white-space:normal;}
+-->
+</head>
+<body link="#0563C1" vlink="#954F72">
+
+
+Variable | Type | Remarks | Definition
+-- | -- | -- | --
+`string` | string | | input string which is to be corrected
+`stack` | list | | keeps a track of all the brackets in `string` to check if they have been closed or not
+`opening_brackets` | list | | contains the list of characters which are used to open a bracket
+`closing_brackets` | list | | contains the list of characters which are used to close a bracket
+`matching_brackets` | dictionary | | dictioanry which matches the opening brackets to their respective closing brackets
+`new_string` | string | | stores the corrected `string` after completing all the brackets
+`top` | string | | stores the top most value of `stack` in order to keep a track of the brackets
+`missing_opening_bracket` | string | | adds the missing opening bracket before the current closing bracket
+
+</body>
+</html>
+
+
+## 15. def _nested_obj(obj_cell, variable_cells, variables)_ 
+
+* Function to evaluate `obj_cell` i.e. the objective cell in Gurobi compliant format if the cell has nested functions/formulas inside it
+
+
+### <ins>Variables</ins>
+
+<html xmlns:v="urn:schemas-microsoft-com:vml"
+xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:x="urn:schemas-microsoft-com:office:excel"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+
+<meta name=ProgId content=Excel.Sheet>
+<meta name=Generator content="Microsoft Excel 15">
+<link id=Main-File rel=Main-File
+href="file:////Users/aishwaryaverma/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip.htm">
+<link rel=File-List
+href="file:////Users/aishwaryaverma/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_filelist.xml">
+<!--table
+	{mso-displayed-decimal-separator:"\.";
+	mso-displayed-thousand-separator:"\,";}
+@page
+	{margin:.75in .7in .75in .7in;
+	mso-header-margin:.3in;
+	mso-footer-margin:.3in;}
+tr
+	{mso-height-source:auto;}
+col
+	{mso-width-source:auto;}
+br
+	{mso-data-placement:same-cell;}
+td
+	{padding-top:1px;
+	padding-right:1px;
+	padding-left:1px;
+	mso-ignore:padding;
+	color:black;
+	font-size:12.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:Calibri, sans-serif;
+	mso-font-charset:0;
+	mso-number-format:General;
+	text-align:general;
+	vertical-align:bottom;
+	border:none;
+	mso-background-source:auto;
+	mso-pattern:auto;
+	mso-protection:locked visible;
+	white-space:nowrap;
+	mso-rotate:0;}
+.xl65
+	{color:black;
+	font-size:11.0pt;
+	text-align:left;
+	border:.5pt solid black;
+	white-space:normal;}
+.xl66
+	{color:black;
+	font-size:11.0pt;
+	font-weight:700;
+	text-align:left;
+	border:.5pt solid black;
+	white-space:normal;}
+-->
+</head>
+<body link="#0563C1" vlink="#954F72">
+
+
+Variable | Type | Remarks | Definition
+-- | -- | -- | --
+`obj_cell` | string / xlwings range | |  either stores the formula in string format or the xlwings range instance of the cell which is to be evaluated
+`ob` | string | | reads the formula that `obj_cell` will have in Excel
+`variable_cells` | list | | contain the cell range for our changing variables in the problem
+`variables` | list | | list of Gurobi variables that act as our base of solving the problem
+`function_pattern` | string | | a regex string which will help identify any Excel functions in `ob`
+`range_pattern` | string | | a regex string which will help identify all the Excel ranges in `ob`
+`function_name` | string | | reads just the function name in `ob`
+`res` | gurobi linear expression | | calculates and stores the evaluated `obj_cell` in Gurobi compliant format
+`obj_formula_dup` | string | | formatted and transformed `ob`
+
+</body>
+</html>
+
+
+
